@@ -1,0 +1,10 @@
+name = "temiz-sayfa-alarm"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Kimlik belirtilmediği için KV deposu ilk dağıtımda otomatik oluşturulur.
+[[kv_namespaces]]
+binding = "KV"
+
+[triggers]
+crons = ["*/10 * * * *"]

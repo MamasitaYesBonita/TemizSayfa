@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_desc">Temiz Sayfa ekran koruyucu: tarayıcılarda bahis sitelerini, bahis ve VPN uygulamalarını engeller ve Temiz Sayfa\'ın arkadaşının onayı olmadan kapatılmasını önler.</string>
+    <string name="admin_desc">Temiz Sayfa\'ın arkadaşının onayı olmadan kaldırılmasını önler.</string>
+</resources>
