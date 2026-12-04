@@ -9,7 +9,7 @@ public static class Paths
     public const string MainService = "TemizSayfaServis";
     public const string WatchdogService = "TemizSayfaBekci";
     public const string PipeName = "TemizSayfaPipe";
-    public const string Version = "1.0.0";
+    public const string Version = "1.1.0";
 
     public static string InstallDir =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "TemizSayfa");
@@ -70,6 +70,8 @@ public sealed class State
     public DateTime LastBootUtc { get; set; }
     public DateTime? RemoteListUpdatedUtc { get; set; }
     public int? OriginalHiberboot { get; set; }
+    public DateTime? InstalledUtc { get; set; }
+    public DateTime? LastWeeklyUtc { get; set; }
 }
 
 public static class Json

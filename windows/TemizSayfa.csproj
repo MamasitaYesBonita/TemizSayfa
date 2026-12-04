@@ -16,7 +16,7 @@
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>Temiz Sayfa</Product>
     <AssemblyTitle>Temiz Sayfa</AssemblyTitle>
     <Description>Temiz Sayfa - bahis ve kumar engelleyici</Description>

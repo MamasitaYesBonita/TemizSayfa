@@ -97,7 +97,8 @@ public sealed class Core
             Loop(TimeSpan.FromMinutes(5), () => SendHeartbeat("alive").Wait()),
             Loop(TimeSpan.FromMinutes(1), UninstallTick),
             Loop(TimeSpan.FromSeconds(10), WatchdogTick),
-            Loop(TimeSpan.FromHours(1), () => UpdateRemoteList().Wait()));
+            Loop(TimeSpan.FromHours(1), () => UpdateRemoteList().Wait()),
+            Loop(TimeSpan.FromHours(1), WeeklyTick));
     }
 
     async Task Loop(TimeSpan every, Action work)
@@ -250,6 +251,30 @@ public sealed class Core
                 "Bu kodu verirsen bahis engeli tamamen kalkar. Vermemek de tamamen senin hakkın; önce onunla konuşmak iyi olabilir.");
         if (lapsed)
             notifier.Send($"ℹ️ {User}'nin kaldırma kodu kullanılmadan süresi doldu. Temiz Sayfa çalışmaya devam ediyor.");
+    }
+
+    // ---------------- Haftalık durum mesajı ----------------
+
+    /// <summary>
+    /// Arkadaşa haftada bir "çalışıyor" mesajı. Alarm sunucusu kurmayanlar için basit bir güvence:
+    /// mesaj gelmeyi bırakırsa arkadaş bir şeylerin ters gittiğini anlar.
+    /// </summary>
+    void WeeklyTick()
+    {
+        int days;
+        lock (gate)
+        {
+            var now = DateTime.UtcNow;
+            st.InstalledUtc ??= now;
+            var last = st.LastWeeklyUtc ?? st.InstalledUtc.Value;
+            if (now - last < TimeSpan.FromDays(7)) { Save(); return; }
+            st.LastWeeklyUtc = now;
+            days = (int)(now - st.InstalledUtc.Value).TotalDays;
+            Save();
+        }
+        notifier.Send(
+            $"📅 Haftalık durum\n\n{User}'nin bilgisayarında Temiz Sayfa {days} gündür çalışıyor ✅\n\n" +
+            "Bu mesaj her hafta gelir. Bir hafta gelmezse program kapatılmış olabilir; ona bir sor. Desteğin için teşekkürler 🙏");
     }
 
     // ---------------- Kodlar ----------------

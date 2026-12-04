@@ -17,6 +17,7 @@ Temiz Sayfa, bahis bağımlılığıyla mücadele eden birinin kendi yazdığı 
   - Yanlış engellenen bir site için onay kodu **ona** gider.
   - Programı kaldırmak için önce bekleme süresi (24-72 saat) dolar, sonra kod yine **ona** gider.
   - Programla oynanırsa (DNS ayarı değiştirilirse, servis kapatılırsa vb.) **ona** haber gider.
+  - Haftada bir "Temiz Sayfa X gündür çalışıyor ✅" mesajı **ona** gider. Gelmeyi bırakırsa bir şeylerin ters gittiğini anlar.
 - **Kolay kolay kapanmaz:** Windows'ta yönetici bile servisleri durduramaz, silemez. Android'de ekran koruyucu, uygulamayı kapatmaya yarayan ayar ekranlarını kilitler.
 - **Reklam engelleme (Android, isteğe bağlı):** Bahis filtresine ek olarak AdGuard DNS ile reklamları da engelleyebilir.
 

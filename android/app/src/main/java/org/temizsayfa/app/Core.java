@@ -354,6 +354,7 @@ public final class Core {
             Net.alert(c, "privatedns", "Telefonda \"Özel DNS\" ayarı " + pdns + " olarak açılmış; bu, DNS filtresini atlatabilir. Ekran koruyucu çalışmaya devam ediyor.");
 
         uninstallTick(c);
+        weeklyTick(c);
 
         if (now - lastHb > 5 * 60_000L) { lastHb = now; Net.bg.execute(() -> Net.heartbeat(c, "alive")); }
 
@@ -371,6 +372,21 @@ public final class Core {
                 } catch (Exception ignored) { }
             });
         }
+    }
+
+    /** Arkadaşa haftada bir "çalışıyor" mesajı (alarm sunucusu kurmayanlar için basit güvence). */
+    static void weeklyTick(Context c) {
+        if (!Store.active(c)) return;
+        android.content.SharedPreferences p = Store.p(c);
+        long now = System.currentTimeMillis();
+        long installed = p.getLong("installedAt", 0);
+        if (installed == 0) { p.edit().putLong("installedAt", now).apply(); return; }
+        long last = p.getLong("lastWeekly", installed);
+        if (now - last < 7L * 24 * 3_600_000L) return;
+        p.edit().putLong("lastWeekly", now).apply();
+        long days = (now - installed) / (24 * 3_600_000L);
+        Net.send(c, "📅 Haftalık durum\n\n" + user(c) + "'nin telefonunda Temiz Sayfa " + days + " gündür çalışıyor ✅\n\n" +
+                "Bu mesaj her hafta gelir. Bir hafta gelmezse program kapatılmış olabilir; ona bir sor. Desteğin için teşekkürler 🙏");
     }
 
     static void uninstallTick(Context c) {
